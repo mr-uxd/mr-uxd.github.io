@@ -33,7 +33,7 @@ const chapters = [
   {id:'sanaap',type:'work',current:true,name:'Sanaap',position:[1250,1510],marker:[1285,1530],zoom:1.02,year:'NOW',initial:'S',
     en:{eyebrow:'06 / SANAAP · PRODUCT DESIGNER',title:'Property claims.<br><em>Design systems.</em>',description:'I designed 60 workflows for a claims prototype and led a Figma library migration that cut Button variants by 96%.',tags:['Enterprise UX','Design systems']},
     fa:{eyebrow:'۰۶ / سناپ · طراح محصول',title:'ارزیابی خسارت و<br><em>دیزاین‌سیستم</em>',description:'۶۰ جریان کاری برای پروتوتایپ اموال طراحی کردم و بازطراحی کتابخانهٔ فیگما را هدایت کردم که تعداد واریانت‌های دکمه را ۹۶٪ کاهش داد.',tags:['طراحی محصول','دیزاین‌سیستم']}},
-  {id:'road',type:'outro',name:'On the road',position:[1300,1780],zoom:1.05,
+  {id:'road',type:'outro',name:'On the road',stop:3.52,position:[1190,1840],zoom:1.05,
     en:{eyebrow:'07 / STILL EXPLORING',title:'New roads.<br><em>The same curiosity.</em>',description:'Each chapter adds something to the way I design. The road ahead is an invitation to keep exploring, learning, and building.',tags:['Research','Interaction design','Design systems']},
     fa:{eyebrow:'۰۷ / ادامهٔ کشف',title:'مسیرهای تازه.<br><em>همان کنجکاوی.</em>',description:'هر فصل چیزی به نگاه من در طراحی اضافه می‌کند. مسیر پیش رو، فرصتی برای ادامهٔ کشف، یادگیری و ساختن است.',tags:['تحقیق','طراحی تعامل','دیزاین سیستم']}},
   {id:'contact',type:'contact',name:'Next chapter',label:{en:'Next chapter',fa:'فصل بعدی'},position:[1000,2110],marker:[1000,2130],zoom:1.05,
@@ -100,11 +100,11 @@ let current = -1, phase = 0, lastTrigger = null, drawerChapter = null, drawerScr
 let width = innerWidth, height = innerHeight, camera = null, running = false, dirty = true;
 const world = $('#world'), journal = $('#journal'), copy = $('#scene-copy');
 const navIndexes = chapters.flatMap((c,i)=>['intro','outro'].includes(c.type)?[]:[i]);
-const paths = ['sea','walk','road'].map(n => ({path:$('#'+n+'-path'),traveled:$('#'+n+'-traveled')}));
+const paths = ['sea','walk','road','air'].map(n => ({path:$('#'+n+'-path'),traveled:$('#'+n+'-traveled')}));
 paths.forEach(p => {p.length=p.path.getTotalLength();p.traveled.style.strokeDasharray=p.length;p.traveled.style.strokeDashoffset=p.length;});
 function nearestOn(path,point){let best=0,dist=Infinity;for(let i=0;i<=600;i++){const p=path.path.getPointAtLength(path.length*i/600);const d=(p.x-point[0])**2+(p.y-point[1])**2;if(d<dist){dist=d;best=i/600;}}return{f:best,d:dist};}
-// Each chapter maps to a point along the whole route: 0–1 by sea, 1–2 on foot, 2–3 by road.
-const stops=chapters.map(c=>{if(c.type==='intro')return 0;const pt=c.marker||c.position;let best={g:0,d:Infinity};paths.forEach((p,k)=>{const r=nearestOn(p,pt);if(r.d<best.d)best={g:k+r.f,d:r.d};});return best.g;});
+// Each chapter maps to a point along the whole route: 0–1 by sea, 1–2 on foot, 2–3 by road, 3–4 under the canopy.
+const stops=chapters.map(c=>{if(c.type==='intro')return 0;if(c.stop!=null)return c.stop;const pt=c.marker||c.position;let best={g:0,d:Infinity};paths.forEach((p,k)=>{const r=nearestOn(p,pt);if(r.d<best.d)best={g:k+r.f,d:r.d};});return best.g;});
 const markers=chapters.flatMap((c,i)=>c.marker?[{c,i,el:null}]:[]);
 const nav = $('#chapter-nav');
 
@@ -222,7 +222,12 @@ function getTarget(p){
   return{x,y,scale,cx,cy};
 }
 function interpolateStops(p,stops){const i=Math.min(Math.floor(p),stops.length-2);return lerp(stops[i],stops[i+1],ease(p-i));}
-function placeVehicle(el,path,f,rotate=false){const d=path.length*clamp(f),pt=path.path.getPointAtLength(d),p2=path.path.getPointAtLength(Math.min(path.length,d+3)),p1=path.path.getPointAtLength(Math.max(0,d-3));const angle=Math.atan2(p2.y-p1.y,p2.x-p1.x)*180/Math.PI;el.style.left=pt.x+'px';el.style.top=pt.y+'px';el.style.transform=`translate(-50%,${el.id==='ship'?'-50%':'-85%'}) rotate(${rotate?angle+90:0}deg)`;if(el.id==='motorcycle'){el.querySelector('img').style.transform=p2.x<p1.x?'scaleX(-1)':'none';}return pt;}
+function placeVehicle(el,path,f,rotate=false){const d=path.length*clamp(f),pt=path.path.getPointAtLength(d),p2=path.path.getPointAtLength(Math.min(path.length,d+3)),p1=path.path.getPointAtLength(Math.max(0,d-3));const angle=Math.atan2(p2.y-p1.y,p2.x-p1.x)*180/Math.PI;el.style.left=pt.x+'px';el.style.top=pt.y+'px';el.style.transform=`translate(-50%,${el.id==='ship'?'-50%':el.id==='motorcycle'?'-85%':'-94%'}) rotate(${rotate?angle+90:0}deg)`;const flip={motorcycle:'img',soldier:'svg',paraglider:'.glider-sway'}[el.id];if(flip&&Math.abs(p2.x-p1.x)>.2)el.querySelector(flip).style.scale=p2.x<p1.x?'-1 1':'1 1';return pt;}
+// Walk cycle: thighs and shins swing in opposite phase, arms counter-swing.
+const limbs=['a','b'].map(k=>({leg:$(`#soldier [data-leg="${k}"]`),shin:$(`#soldier [data-leg="${k}"] .shin`),arm:$(`#soldier [data-arm="${k}"]`),fore:$(`#soldier [data-arm="${k}"] .fore`)}));
+function poseSoldier(t){limbs.forEach((l,k)=>{const s=Math.sin(t+k*Math.PI),c=Math.cos(t+k*Math.PI);
+  l.leg.setAttribute('transform',`rotate(${-26*s} 60 100)`);l.shin.setAttribute('transform',`rotate(${6+34*Math.max(0,c)} 60 134)`);
+  l.arm.setAttribute('transform',`rotate(${24*s} 60 56)`);l.fore.setAttribute('transform',`rotate(${-18-10*Math.max(0,-s)} 59 80)`);});}
 function frame(){
   running=false;
   if(journal.open)return;
@@ -240,15 +245,19 @@ function frame(){
     m.el.classList.toggle('hidden',excluded||Math.abs(m.i-p)>2.2);m.el.inert=excluded||Math.abs(m.i-p)>2.2;
   });
   const g=interpolateStops(clamp(p,0,LAST),stops);
-  const seaF=clamp(g),walkF=clamp(g-1),roadF=clamp(g-2);
+  const seaF=clamp(g),walkF=clamp(g-1),roadF=clamp(g-2),airF=clamp(g-3);
   placeVehicle($('#ship'),paths[0],seaF,true);$('#ship').classList.toggle('docked',g>=1);
   placeVehicle($('#soldier'),paths[1],walkF);$('#soldier').style.opacity=g>=.97&&g<2.1?String(Math.min(clamp((g-.97)*30),clamp((2.1-g)*8))):'0';
-  $('#soldier').style.setProperty('--step',reduced?'0deg':Math.sin(walkF*75)*16+'deg');
-  placeVehicle($('#motorcycle'),paths[2],roadF);$('#motorcycle').style.opacity=String(clamp((g-1.97)*30));
-  [seaF,walkF,roadF].forEach((f,i)=>paths[i].traveled.style.strokeDashoffset=paths[i].length*(1-f));
+  poseSoldier(reduced?.6:walkF*75);
+  placeVehicle($('#motorcycle'),paths[2],roadF);$('#motorcycle').style.opacity=String(Math.min(clamp((g-1.97)*30),clamp((3.05-g)*20)));
+  // At the cliff edge the rider leaves the motorcycle and jumps: the canopy opens, then glides across the bay.
+  placeVehicle($('#paraglider'),paths[3],airF);$('#paraglider').style.opacity=String(clamp((g-2.99)*20));
+  $('#paraglider .canopy').style.transform=`scale(${lerp(.25,1,ease(clamp((g-3)/.16)))},${lerp(.5,1,ease(clamp((g-3)/.1)))})`;
+  [seaF,walkF,roadF,airF].forEach((f,i)=>paths[i].traveled.style.strokeDashoffset=paths[i].length*(1-f));
   $('#route-progress').style.width=p/LAST*100+'%';
   const settled=Object.keys(target).every(k=>Math.abs(camera[k]-target[k])<.04);
-  dirty=false;if(!settled)requestTick();
+  // Dropping will-change at rest lets the browser redraw the map at full sharpness.
+  world.style.willChange=settled?'auto':'transform';dirty=false;if(!settled)requestTick();
 }
 function requestTick(){if(!running){running=true;requestAnimationFrame(frame);}}
 window.addEventListener('scroll',()=>{dirty=true;requestTick();},{passive:true});

@@ -287,3 +287,52 @@ body.fa .button,body.fa .chapter-tags>span,body.fa .marker-label small,body.fa .
   .chapter-navigation nav button{font-size:13px}
   .journal-top{font-size:11px;letter-spacing:.6px}
 }
+
+/* Vehicles: soldier walk cycle and paraglider */
+.soldier{width:78px;height:130px}
+.soldier svg{overflow:visible;filter:brightness(1.2) drop-shadow(0 0 1px #fff1d2)}
+.motorcycle{filter:drop-shadow(0 0 1px #fff1d2) drop-shadow(3px 9px 7px rgba(0,0,0,.5))}
+.coordinates{text-shadow:0 0 3px #081e2d,0 0 6px #081e2d,0 0 12px #081e2d}
+@media(min-width:761px){.map-viewport:after{content:'';position:absolute;inset:0;background:linear-gradient(270deg,rgba(5,22,35,.72),rgba(5,22,35,.5) 6%,transparent 14%)}}
+.paraglider{width:230px;height:241.5px;opacity:0;filter:drop-shadow(0 0 1px #fff1d2) drop-shadow(-10px 26px 9px rgba(0,0,0,.42))}
+.glider-sway{position:absolute;inset:0;transform-origin:50% 30%;animation:sway 5s ease-in-out infinite alternate}
+.glider-sway img{position:absolute;inset:0;width:100%;height:100%}
+.glider-sway .canopy{transform-origin:50% 71%}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+body.reduced .glider-sway{animation:none}
+
+/* Larger text */
+.header-nav,.language-switch,.chapter-eyebrow,body.fa .chapter-eyebrow{font-size:14px}
+#scene-description,body.fa #scene-description{font-size:18px;line-height:1.75;max-width:470px}
+.button,body.fa .button{font-size:14px}
+.text-button{font-size:16px}
+.chapter-tags>span,body.fa .chapter-tags>span{font-size:13px}
+.coordinates{font-size:13px}
+.marker-label strong{font-size:20px}
+.marker-label small{font-size:13px}
+.marker-label .marker-action{font-size:14px}
+.nav-caption,.scroll-hint,.compass>span{font-size:13px}
+.chapter-navigation nav button{font-size:15px}
+.motion-toggle,.loading{font-size:14px}
+.journal-top,.journal-kicker,.outcomes .journal-kicker{font-size:13px}
+.journal-top .journal-tools button[data-journal-lang]{font-size:14px}
+.journal-tags span{font-size:13px}
+.journal-section h3{font-size:14px}
+.journal-section>p,.outcomes p{font-size:17px}
+.project-note p{font-size:16px}
+.metric span,.journal-gallery figcaption,.journal-photo figcaption{font-size:14px}
+.journal-footer,.contact-link span{font-size:13px}
+.journal-next{font-size:15px}
+.contact-link strong{font-size:16px}
+@media(max-width:1200px) and (min-width:761px){.chapter-navigation nav button{font-size:13px}.nav-caption{display:none}.chapter-navigation{grid-template-columns:1fr}.route-progress{grid-column:1}#scene-description,body.fa #scene-description{font-size:16px}}
+@media(max-height:750px) and (min-width:761px){#scene-description,body.fa #scene-description{font-size:16px;line-height:1.65}}
+@media(max-width:760px){
+  .chapter-eyebrow,body.fa .chapter-eyebrow{font-size:12px}
+  #scene-description,body.fa #scene-description{font-size:16px;line-height:1.65}
+  .button,body.fa .button{font-size:13px}
+  .chapter-tags>span,body.fa .chapter-tags>span{font-size:12px}
+  .map-marker .marker-label small{font-size:12px;letter-spacing:0}
+  .map-marker .marker-label strong{font-size:17px}
+  .chapter-navigation nav button{font-size:14px}
+  .journal-top,.journal-kicker{font-size:12px}
+}
