@@ -229,3 +229,61 @@ body.fa .chapter-tags{width:100%;margin-right:0;margin-left:0;justify-content:fl
 .outcomes td:last-child{font-weight:bold;color:#176452}
 .outcomes .journal-footer{margin-top:0}
 @media(max-width:500px){.outcomes .metric{padding:12px}.outcomes .metric strong{font-size:34px}.outcomes h3{font-size:21px}}
+
+/* Project images in the journal */
+.journal-photo{margin:25px 0 30px}
+.journal-photo a{display:block;background:#123342;overflow:hidden;box-shadow:0 15px 32px #102f3d1a}
+.journal-photo img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.journal-gallery figure:last-child:nth-child(odd){grid-column:1/-1}
+.journal-gallery figure:last-child:nth-child(odd) img{aspect-ratio:16/10}
+.fa .journal-photo figcaption{direction:rtl;text-align:right}
+
+/* Readable small text: 12px floor (11px for spaced capitals on the map) and stronger contrast */
+.header-nav,.language-switch,body.fa .chapter-eyebrow,.chapter-eyebrow{font-size:12px}
+.language-switch button{color:#c3ced2}
+.chapter-eyebrow{color:#d3dadc;letter-spacing:1.8px}
+#scene-description,body.fa #scene-description{font-size:15px;line-height:1.8;color:#d5dcdf;max-width:410px}
+.button,body.fa .button{font-size:12px;letter-spacing:1px}
+.text-button{font-size:13px}
+.chapter-tags>span{font-size:11px;letter-spacing:.6px;color:#d0d8da;border-color:rgba(226,218,195,.34)}
+.coordinates{font-size:11px;letter-spacing:1.6px;color:#d0d9db}
+.marker-label small{font-size:11px;letter-spacing:1px;color:#e9e6d8}
+.marker-label .marker-action{font-size:12px;color:#ffb393}
+.marker-label{text-shadow:0 0 3px #081e2d,0 1px 4px #081e2d,0 2px 14px #081e2d}
+.compass>span{font-size:11px;top:-11px;left:0;right:0;text-align:center}
+.compass{color:#ccd6d8}
+.nav-caption{font-size:11px;letter-spacing:.8px;color:#c3ced2}
+.chapter-navigation{grid-template-columns:auto 1fr}
+.chapter-navigation nav button{font-size:13px;color:#ced8db;white-space:nowrap}
+.chapter-navigation nav button.active{color:#fff;font-weight:600}
+.route-progress{height:2px;background:rgba(226,218,195,.32)}
+.route-progress>span{height:2px}
+.motion-toggle{font-size:12px;color:#c9d3d6}
+.scroll-hint{font-size:11px;letter-spacing:1.6px;color:#d9dfdf}
+.loading{font-size:12px}
+.journal-top,.journal-kicker{font-size:11px;letter-spacing:1.2px}
+.journal-top .journal-tools button[data-journal-lang]{font-size:12px}
+.journal-tags span{font-size:11px;letter-spacing:.4px}
+.journal-section h3{font-size:12px;letter-spacing:1.4px}
+.journal-section>p{font-size:15px}
+.project-note p{font-size:14px}
+.metric span,.journal-gallery figcaption,.journal-photo figcaption{font-size:12px}
+.journal-photo figcaption{line-height:1.6;margin-top:8px}
+.journal-gallery figcaption,.journal-photo figcaption{color:#4b5f69}
+.journal-footer,.contact-link span{font-size:11px}
+.journal-next{font-size:13px;white-space:nowrap;align-items:center}
+.journal-next svg{width:18px;height:18px;flex-shrink:0}
+.contact-link strong{font-size:14px}
+body.fa .button,body.fa .chapter-tags>span,body.fa .marker-label small,body.fa .scroll-hint,.fa .journal-top,.fa .journal-kicker,.fa .journal-tags span,.fa .journal-section h3{letter-spacing:0}
+@media(max-width:1100px) and (min-width:761px){.nav-caption{display:none}.chapter-navigation{grid-template-columns:1fr}.route-progress{grid-column:1}.chapter-navigation nav button{font-size:12px}.journey-footer{gap:22px}}
+@media(max-width:760px){
+  .chapter-eyebrow,body.fa .chapter-eyebrow{font-size:11px;letter-spacing:1px}
+  body.fa .chapter-eyebrow{letter-spacing:0}
+  #scene-description,body.fa #scene-description{font-size:14px;max-width:340px;line-height:1.75}
+  .button,body.fa .button{font-size:12px;letter-spacing:.5px;padding:11px 14px;gap:12px}
+  .map-marker .marker-label small{font-size:11px}
+  .map-marker .marker-label strong{font-size:15px}
+  .compass>span{font-size:10px}
+  .chapter-navigation nav button{font-size:13px}
+  .journal-top{font-size:11px;letter-spacing:.6px}
+}

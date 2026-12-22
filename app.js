@@ -5,10 +5,11 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const ease = (t) => t * t * (3 - 2 * t);
 const arrow = '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10H16M11 5L16 10L11 15" stroke="currentColor" stroke-width="1.4"/></svg>';
 const external = '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 15L15 5M5 5H15V15" stroke="currentColor" stroke-width="1.4"/></svg>';
-let contact = { email:'mahdirabeie.uxd@gmail.com', linkedin: 'https://www.linkedin.com/in/mahdi-rabeie/' };
+const download = '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3V13M5 8.5L10 13.5L15 8.5M4 17H16" stroke="currentColor" stroke-width="1.4"/></svg>';
+let contact = { email:'mahdirabeie.uxd@gmail.com', linkedin:'https://www.linkedin.com/in/mahdi-rabeie/', resumeUrl:'/Mahdi-Rabeie-Resume.pdf' };
 const ui = {
-  en: { work:'Work',journey:'Journey',contact:'Contact',route:'THE ROUTE',motion:'Motion on',motionOff:'Motion off',scroll:'SCROLL TO EXPLORE',journal:'FIELD NOTES / CAREER JOURNAL',explore:'Explore this chapter',begin:'Begin the journey',next:'Continue the journey',challenge:'The challenge',role:'My contribution',process:'Selected work',outcome:'The outcome',back:'Back to the atlas',read:'Read the field notes',notes:'CAREER FIELD NOTES',chapter:'CHAPTER',currently:'CURRENT CHAPTER',sketch:'AN ATLAS OF EXPERIENCE',close:'Close journal',conversation:'Start a conversation',link:'LinkedIn',index:'THE JOURNEY SO FAR',end:'THE NEXT DESTINATION',open:'Open the next chapter',based:'Results from my resume',military:'Military service',destination:'Next chapter',toStart:'Back to the start',toEnd:'Jump to the end',gallery:'Gallery',contactTitle:'Let’s talk',contactLead:'Tell me about your product, your team, or the problem you want to solve.',name:'Your name',email:'Email',subject:'Subject',message:'Message',send:'Send message',sending:'Sending…',sent:'Thanks! Your message was sent. I’ll get back to you soon.',failed:'Something went wrong. Please try again or reach out directly.',invalid:'Please enter your name, a valid email and a message.',tooMany:'Too many messages. Please try again later.',reach:'Or reach me directly',phone:'Phone',telegram:'Telegram',whatsapp:'WhatsApp',resume:'Resume',dribbble:'Dribbble',behance:'Behance'},
-  fa: { work:'کارها',journey:'مسیر من',contact:'ارتباط',route:'مسیر سفر',motion:'حرکت روشن',motionOff:'حرکت خاموش',scroll:'با اسکرول سفر را شروع کن',journal:'یادداشت‌های سفر / دفترچهٔ کاری',explore:'جزئیات این فصل',begin:'شروع سفر',next:'ادامهٔ سفر',challenge:'مسئله',role:'نقش من',process:'کارهای منتخب',outcome:'نتیجه',back:'بازگشت به نقشه',read:'باز کردن دفترچه',notes:'یادداشت‌های مسیر کاری',chapter:'فصل',currently:'فصل فعلی',sketch:'اطلسی از تجربه‌ها',close:'بستن دفترچه',conversation:'شروع یک گفت‌وگو',link:'لینکدین',index:'مسیر من تا اینجا',end:'مقصد بعدی',open:'رفتن به فصل بعد',based:'نتیجه‌های ثبت‌شده در رزومه',military:'سربازی',destination:'فصل بعدی',toStart:'بازگشت به ابتدای سفر',toEnd:'رفتن به انتهای سفر',gallery:'تصاویر',contactTitle:'بیایید صحبت کنیم',contactLead:'دربارهٔ محصول، تیم یا مسئله‌ای که می‌خواهید حل کنید برایم بنویسید.',name:'نام شما',email:'ایمیل',subject:'موضوع',message:'پیام',send:'ارسال پیام',sending:'در حال ارسال…',sent:'ممنون! پیامتان ارسال شد و به‌زودی پاسخ می‌دهم.',failed:'مشکلی پیش آمد. دوباره تلاش کنید یا مستقیم با من در تماس باشید.',invalid:'لطفاً نام، ایمیل معتبر و متن پیام را وارد کنید.',tooMany:'تعداد پیام‌ها زیاد است. کمی بعد دوباره تلاش کنید.',reach:'یا مستقیم در ارتباط باشید',phone:'تلفن',telegram:'تلگرام',whatsapp:'واتس‌اپ',resume:'رزومه',dribbble:'دریبل',behance:'بیهنس'}
+  en: { work:'Work',journey:'Journey',contact:'Contact',route:'THE ROUTE',motion:'Motion on',motionOff:'Motion off',scroll:'SCROLL TO EXPLORE',journal:'FIELD NOTES / CAREER JOURNAL',explore:'Explore this chapter',begin:'Begin the journey',next:'Continue the journey',challenge:'The challenge',role:'My contribution',process:'Selected work',outcome:'The outcome',back:'Back to the atlas',read:'Read the field notes',notes:'CAREER FIELD NOTES',chapter:'CHAPTER',currently:'CURRENT CHAPTER',sketch:'AN ATLAS OF EXPERIENCE',close:'Close journal',conversation:'Start a conversation',link:'LinkedIn',index:'THE JOURNEY SO FAR',end:'THE NEXT DESTINATION',open:'Open the next chapter',based:'Results from my resume',military:'Military service',destination:'Next chapter',toStart:'Back to the start',toEnd:'Jump to the end',gallery:'Gallery',contactTitle:'Let’s talk',contactLead:'Tell me about your product, your team, or the problem you want to solve.',name:'Your name',email:'Email',subject:'Subject',message:'Message',send:'Send message',sending:'Sending…',sent:'Thanks! Your message was sent. I’ll get back to you soon.',failed:'Something went wrong. Please try again or reach out directly.',invalid:'Please enter your name, a valid email and a message.',tooMany:'Too many messages. Please try again later.',reach:'Or reach me directly',phone:'Phone',telegram:'Telegram',whatsapp:'WhatsApp',resume:'Resume',resumeAction:'Download resume',dribbble:'Dribbble',behance:'Behance'},
+  fa: { work:'کارها',journey:'مسیر من',contact:'ارتباط',route:'مسیر سفر',motion:'حرکت روشن',motionOff:'حرکت خاموش',scroll:'با اسکرول سفر را شروع کن',journal:'یادداشت‌های سفر / دفترچهٔ کاری',explore:'جزئیات این فصل',begin:'شروع سفر',next:'ادامهٔ سفر',challenge:'مسئله',role:'نقش من',process:'کارهای منتخب',outcome:'نتیجه',back:'بازگشت به نقشه',read:'باز کردن دفترچه',notes:'یادداشت‌های مسیر کاری',chapter:'فصل',currently:'فصل فعلی',sketch:'اطلسی از تجربه‌ها',close:'بستن دفترچه',conversation:'شروع یک گفت‌وگو',link:'لینکدین',index:'مسیر من تا اینجا',end:'مقصد بعدی',open:'رفتن به فصل بعد',based:'نتیجه‌های ثبت‌شده در رزومه',military:'سربازی',destination:'فصل بعدی',toStart:'بازگشت به ابتدای سفر',toEnd:'رفتن به انتهای سفر',gallery:'تصاویر',contactTitle:'بیایید صحبت کنیم',contactLead:'دربارهٔ محصول، تیم یا مسئله‌ای که می‌خواهید حل کنید برایم بنویسید.',name:'نام شما',email:'ایمیل',subject:'موضوع',message:'پیام',send:'ارسال پیام',sending:'در حال ارسال…',sent:'ممنون! پیامتان ارسال شد و به‌زودی پاسخ می‌دهم.',failed:'مشکلی پیش آمد. دوباره تلاش کنید یا مستقیم با من در تماس باشید.',invalid:'لطفاً نام، ایمیل معتبر و متن پیام را وارد کنید.',tooMany:'تعداد پیام‌ها زیاد است. کمی بعد دوباره تلاش کنید.',reach:'یا مستقیم در ارتباط باشید',phone:'تلفن',telegram:'تلگرام',whatsapp:'واتس‌اپ',resume:'رزومه',resumeAction:'دانلود رزومه',dribbble:'دریبل',behance:'بیهنس'}
 };
 const chapters = [
   { id:'home',type:'intro',name:'Overview',position:[800,490],zoom:.83,
@@ -39,6 +40,35 @@ const chapters = [
     en:{eyebrow:'08 / THE NEXT DESTINATION',title:'The next chapter<br><em>could be ours.</em>',description:'Have a product challenge in mind? Let’s talk about where we could go together.',tags:[]},
     fa:{eyebrow:'۰۸ / مقصد بعدی',title:'فصل بعدی<br><em>می‌تواند متعلق به ما باشد.</em>',description:'مسئله‌ای برای طراحی محصول در ذهن داری؟ بیایید دربارهٔ مسیر بعدی با هم گفت‌وگو کنیم.',tags:[]}}
 ];
+
+// Project images: the first one is the journal cover, the rest fill the gallery.
+const projectImages = {
+  gaj:[
+    {url:'/images/gaj-market-desktop.webp',thumb:'/images/gaj-market-desktop-small.webp',caption_en:'Gaj Market admin panel for orders and inventory',caption_fa:'پنل مدیریت سفارش و موجودی گاج‌مارکت'},
+    {url:'/images/gaj-market-mobile.webp',thumb:'/images/gaj-market-mobile-small.webp',caption_en:'Mobile version for warehouse staff',caption_fa:'نسخهٔ موبایل برای کارکنان انبار'}
+  ],
+  oteacher:[
+    {url:'/images/oteacher-dashboard.webp',thumb:'/images/oteacher-dashboard-small.webp',caption_en:'Learner profile in the B2B dashboard',caption_fa:'پروفایل زبان‌آموز در داشبورد سازمانی'},
+    {url:'/images/oteacher-users.webp',thumb:'/images/oteacher-users-small.webp',caption_en:'Managing employees and their access',caption_fa:'مدیریت کارمندان و دسترسی‌ها'},
+    {url:'/images/oteacher-wireframes.webp',thumb:'/images/oteacher-wireframes-small.webp',caption_en:'Early mobile wireframes',caption_fa:'وایرفریم‌های اولیهٔ موبایل'},
+    {url:'/images/oteacher-overview.webp',thumb:'/images/oteacher-overview-small.webp',caption_en:'Main screens on desktop and mobile',caption_fa:'صفحه‌های اصلی در دسکتاپ و موبایل'}
+  ],
+  dadekavan:[
+    {url:'/images/ez-trading-mockup.webp',thumb:'/images/ez-trading-mockup-small.webp',caption_en:'EZ Trading landing page',caption_fa:'لندینگ‌پیج EZ Trading'},
+    {url:'/images/ez-trading-home.webp',thumb:'/images/ez-trading-home-small.webp',caption_en:'EZ Trading: first screen',caption_fa:'EZ Trading، صفحهٔ اول'},
+    {url:'/images/monchify-mobile.webp',thumb:'/images/monchify-mobile-small.webp',caption_en:'Monchify event planner on mobile',caption_fa:'اپلیکیشن برنامه‌ریزی رویداد Monchify در موبایل'},
+    {url:'/images/monchify-event.webp',thumb:'/images/monchify-event-small.webp',caption_en:'Monchify: invitation and guest list',caption_fa:'Monchify، دعوت‌نامه و فهرست مهمان‌ها'}
+  ],
+  odcc:[
+    {url:'/images/odcc-guesthouse.webp',thumb:'/images/odcc-guesthouse-small.webp',caption_en:'Guesthouse reservation system',caption_fa:'سامانهٔ رزرو مهمانسرا'},
+    {url:'/images/odcc-suggestions.webp',thumb:'/images/odcc-suggestions-small.webp',caption_en:'Suggestion system for writing to the CEO',caption_fa:'سامانهٔ ارتباط با مدیریت'},
+    {url:'/images/odcc-suggestions-inbox.webp',thumb:'/images/odcc-suggestions-inbox-small.webp',caption_en:'Message inbox and sent confirmation',caption_fa:'صندوق پیام‌ها و تأیید ارسال'},
+    {url:'/images/odcc-portal.webp',thumb:'/images/odcc-portal-small.webp',caption_en:'Employee portal in light and dark themes',caption_fa:'پورتال کارکنان با پوستهٔ روشن و تیره'},
+    {url:'/images/odcc-payslip.webp',thumb:'/images/odcc-payslip-small.webp',caption_en:'Payslip viewer',caption_fa:'سامانهٔ دریافت فیش حقوقی'},
+    {url:'/images/odcc-project-board.webp',thumb:'/images/odcc-project-board-small.webp',caption_en:'Project board',caption_fa:'برد مدیریت پروژه‌ها'}
+  ]
+};
+chapters.forEach(c=>{if(projectImages[c.id])c.images=projectImages[c.id];});
 
 const params = new URLSearchParams(location.search);
 const preview = false;
@@ -84,11 +114,12 @@ function buildMarkers(){
   markers.forEach(m=>{const el=document.createElement('button');el.type='button';el.className='map-marker';el.setAttribute('aria-label',`${labelFor(m.i)} — ${ui[lang].explore}`);el.innerHTML=`<span class="marker-dot"></span><span class="marker-label"><strong>${labelFor(m.i).toUpperCase()}</strong><small>${pad(m.i)} / ${(m.c[lang].eyebrow||'').split(' / ')[1] || ''}</small><span class="marker-action">${ui[lang].explore} ↗</span></span>`;el.addEventListener('click',()=>{if(isWork(m.i)||m.c.type==='contact')openJournal(m.i,el);else jump(m.i);});$('#map-markers').append(el);m.el=el;});
 }
 function buildNav(){nav.innerHTML=navIndexes.map(i=>`<button type="button" data-index="${i}" aria-label="${labelFor(i)}">${labelFor(i)}</button>`).join('');nav.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>jump(Number(b.dataset.index))));}
+function resumeButton(){const url=safeUrl(contact.resumeUrl||'');return url?`<a class="button outline" href="${esc(url)}" download>${ui[lang].resumeAction}${download}</a>`:'';}
 function actionsFor(i){
   const t=chapters[i].type;
-  if(t==='intro')return `<button class="button" data-jump="${Math.min(i+1,LAST)}">${ui[lang].begin}${arrow}</button>`;
+  if(t==='intro')return `<button class="button" data-jump="${Math.min(i+1,LAST)}">${ui[lang].begin}${arrow}</button>${resumeButton()}`;
   if(t==='work')return `<button class="button outline" data-journal="${i}">${ui[lang].read}${external}</button>`;
-  if(t==='contact')return `<button class="button" data-journal="${i}">${ui[lang].conversation}${arrow}</button>${contact.linkedin?`<a class="button outline" href="${esc(contact.linkedin)}" target="_blank" rel="noopener noreferrer">${ui[lang].link}${external}</a>`:''}`;
+  if(t==='contact')return `<button class="button" data-journal="${i}">${ui[lang].conversation}${arrow}</button>${contact.linkedin?`<a class="button outline" href="${esc(contact.linkedin)}" target="_blank" rel="noopener noreferrer">${ui[lang].link}${external}</a>`:''}${resumeButton()}`;
   if(i===LAST)return '';
   return `<button class="text-button" data-jump="${i+1}">${ui[lang].next}${arrow}</button>`;
 }
@@ -129,7 +160,7 @@ function contactLinks(){
     ['whatsapp',contact.whatsapp,v=>/^https?:/i.test(v)?v:'https://wa.me/'+digits(v).replace('+','')],
     ['link',contact.linkedin,v=>v],['dribbble',contact.dribbble,v=>v],['behance',contact.behance,v=>v],['resume',contact.resumeUrl,v=>v]
   ].filter(x=>x[1]);
-  return items.map(([k,v,href])=>{const url=safeUrl(href(v));if(!url)return '';const ext=/^https?:|^\/uploads/i.test(url);return `<a class="contact-link" href="${esc(url)}"${ext?' target="_blank" rel="noopener noreferrer"':''}><span>${ui[lang][k]}</span><strong dir="ltr">${esc(k==='link'||k==='resume'||k==='dribbble'||k==='behance'?url.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''):v)}</strong></a>`;}).join('');
+  return items.map(([k,v,href])=>{const url=safeUrl(href(v));if(!url)return '';const ext=/^https?:|^\/uploads|\.pdf$/i.test(url);return `<a class="contact-link" href="${esc(url)}"${ext?' target="_blank" rel="noopener noreferrer"':''}><span>${ui[lang][k]}</span><strong dir="ltr">${esc(k==='resume'?'PDF':k==='link'||k==='dribbble'||k==='behance'?url.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''):v)}</strong></a>`;}).join('');
 }
 function renderContact(i){
   const t=ui[lang];
@@ -142,8 +173,12 @@ function renderJournal(i){
   const c=chapters[i], d=c[lang];
   journal.dataset.theme=c.theme||'dune';
   const images=(c.images||[]).filter(im=>safeUrl(im.url));
-  const gallery=images.length?`<section class="journal-section"><h3>${ui[lang].gallery}</h3><div class="journal-gallery">${images.map(im=>{const cap=im['caption_'+lang]||'';return `<figure><a href="${esc(im.url)}" target="_blank" rel="noopener"><img src="${esc(im.url)}" alt="${esc(cap||c.name)}" loading="lazy" decoding="async"></a>${cap?`<figcaption>${esc(cap)}</figcaption>`:''}</figure>`;}).join('')}</div></section>`:'';
-  $('#journal-content').innerHTML=`<div class="journal-inner"><div class="journal-kicker"><span>${ui[lang].chapter} ${String(i).padStart(2,'0')}</span><span>${c.current?ui[lang].currently:(c.year||'')}</span></div><h2 id="journal-title">${c.name}</h2><p class="journal-lead">${d.lead||''}</p><div class="journal-tags">${(d.tags||[]).map(t=>`<span>${t}</span>`).join('')}</div><div class="journal-cover" aria-hidden="true"><span class="cover-letter">${c.initial||c.name.charAt(0)}</span><span class="cover-dots"></span><span class="cover-code">MAHDI RABEIE / ${c.name.toUpperCase()} / ${String(i).padStart(2,'0')}</span></div><section class="journal-section"><h3>${ui[lang].challenge}</h3><p>${d.challenge}</p></section><section class="journal-section"><h3>${ui[lang].role}</h3><p>${d.role}</p></section><section class="journal-section"><h3>${ui[lang].process}</h3>${(d.projects||[]).map(p=>`<article class="project-note"><h4>${p[0]}</h4><p>${p[1]}</p></article>`).join('')}</section>${gallery}${d.metrics?.length?`<div class="metric-row">${d.metrics.map(m=>`<div class="metric"><strong>${m[0]}</strong><span>${m[1]}</span></div>`).join('')}</div>`:''}<section class="journal-section"><h3>${ui[lang].outcome}</h3><p>${d.outcome}</p></section><div class="journal-footer"><span>MAHDI RABEIE / ${String(i).padStart(2,'0')}</span><button class="journal-next" id="journal-next">${ui[lang].open}${arrow}</button></div></div>`;
+  const caption=im=>im['caption_'+lang]||'';
+  const figure=(im,cls,src,loading)=>`<figure${cls}><a href="${esc(im.url)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="${esc(caption(im)||c.name)}" loading="${loading}" decoding="async"></a>${caption(im)?`<figcaption>${esc(caption(im))}</figcaption>`:''}</figure>`;
+  const [coverImage,...rest]=images;
+  const cover=coverImage?figure(coverImage,' class="journal-photo"',coverImage.url,'eager'):`<div class="journal-cover" aria-hidden="true"><span class="cover-letter">${c.initial||c.name.charAt(0)}</span><span class="cover-dots"></span><span class="cover-code">MAHDI RABEIE / ${c.name.toUpperCase()} / ${String(i).padStart(2,'0')}</span></div>`;
+  const gallery=rest.length?`<section class="journal-section"><h3>${ui[lang].gallery}</h3><div class="journal-gallery">${rest.map(im=>figure(im,'',safeUrl(im.thumb||'')||im.url,'lazy')).join('')}</div></section>`:'';
+  $('#journal-content').innerHTML=`<div class="journal-inner"><div class="journal-kicker"><span>${ui[lang].chapter} ${String(i).padStart(2,'0')}</span><span>${c.current?ui[lang].currently:(c.year||'')}</span></div><h2 id="journal-title">${c.name}</h2><p class="journal-lead">${d.lead||''}</p><div class="journal-tags">${(d.tags||[]).map(t=>`<span>${t}</span>`).join('')}</div>${cover}<section class="journal-section"><h3>${ui[lang].challenge}</h3><p>${d.challenge}</p></section><section class="journal-section"><h3>${ui[lang].role}</h3><p>${d.role}</p></section><section class="journal-section"><h3>${ui[lang].process}</h3>${(d.projects||[]).map(p=>`<article class="project-note"><h4>${p[0]}</h4><p>${p[1]}</p></article>`).join('')}</section>${gallery}${d.metrics?.length?`<div class="metric-row">${d.metrics.map(m=>`<div class="metric"><strong>${m[0]}</strong><span>${m[1]}</span></div>`).join('')}</div>`:''}<section class="journal-section"><h3>${ui[lang].outcome}</h3><p>${d.outcome}</p></section><div class="journal-footer"><span>MAHDI RABEIE / ${String(i).padStart(2,'0')}</span><button class="journal-next" id="journal-next">${ui[lang].open}${arrow}</button></div></div>`;
   if(cases[c.id]){
     const [slug,name]=cases[c.id], a=document.createElement('a');
     a.href='https://quickest-baryonyx-f5b.notion.site/'+slug;
