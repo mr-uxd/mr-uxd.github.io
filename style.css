@@ -506,6 +506,6 @@ body.leveling .map-marker:not(.arrived) .marker-label{opacity:0}
 .lv-spark.small{width:11px;height:11px;margin:-5.5px;background:var(--coral)}
 @media(max-width:760px){.map-marker.opens.arrived .marker-label{translate:0 -72px}}
 
-/* Longer legs, so each turn of the wheel moves the map a little */
-.scroll-track section:not(:last-child){height:270svh}
-@media(max-width:760px){.scroll-track section:not(:last-child){height:210svh}}
+/* Scroll length of each leg; --leg is its share of the map journey */
+.scroll-track section:not(:last-child){height:calc(150svh*var(--leg,1));min-height:0}
+@media(max-width:760px){.scroll-track section:not(:last-child){height:calc(115svh*var(--leg,1))}}

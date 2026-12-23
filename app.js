@@ -143,8 +143,18 @@ function setLanguage(value){
   $('#close-journal').setAttribute('aria-label',ui[lang].close);compassLabel();$('#motion-toggle').querySelector('span').textContent=reduced?ui[lang].motionOff:ui[lang].motion;
   buildMarkers();buildNav();updateCopy(Math.max(current,0),false);if(journal.open&&drawerChapter!==null)renderJournal(drawerChapter);dirty=true;requestTick();
 }
-function maxScroll(){return Math.max(1,document.documentElement.scrollHeight-height);}
-function jump(i){if(journal.open){closeJournal(()=>jump(i));return;}cruiseUntil=performance.now()+4000;window.scrollTo({top:maxScroll()*i/LAST,behavior:reduced?'instant':'smooth'});history.replaceState(null,'','#'+chapters[i].id);}
+const sections=[...track.children];let tops=[];
+const reach=chapters.slice(1).map((c,i)=>{const a=chapters[i];return Math.hypot(c.position[0]-a.position[0],c.position[1]-a.position[1])*(c.zoom+a.zoom)/2;});
+const mean=reach.reduce((a,b)=>a+b,0)/reach.length;
+reach.forEach((d,i)=>sections[i].style.setProperty('--leg',clamp(d/mean,.75,1.4).toFixed(3)));
+function measure(){tops=sections.map(el=>el.offsetTop);}
+function chapterAt(y){
+  if(y<=tops[0])return 0;
+  for(let i=0;i<LAST;i++)if(y<tops[i+1])return i+(y-tops[i])/(tops[i+1]-tops[i]);
+  return LAST;
+}
+measure();new ResizeObserver(()=>{measure();dirty=true;requestTick();}).observe(track);
+function jump(i){if(journal.open){closeJournal(()=>jump(i));return;}window.scrollTo({top:tops[i],behavior:reduced?'instant':'smooth'});history.replaceState(null,'','#'+chapters[i].id);}
 function esc(s){return String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
 function safeUrl(u){return /^(https?:|mailto:|tel:|\/)/i.test(u)?u:'';}
 function contactLinks(){
@@ -232,7 +242,7 @@ function getTarget(p){
 const crafts=['swimmer','raft','boat','ship'].map(n=>$('#ship .craft-'+n));
 let craftStage=-1,levelTimer=0,restTimer=0;
 function placeCraft(p){
-  const stage=clamp(Math.floor(p+.08),0,3);
+  const stage=clamp(Math.floor(p+.1),0,3);
   $('.ship-wake').style.opacity=.7*clamp((p-1)/2.5);
   if(stage===craftStage)return;
   const from=craftStage;craftStage=stage;
@@ -241,8 +251,8 @@ function placeCraft(p){
   if(from>=0&&stage>from&&!reduced)levelUp(crafts[from],crafts[stage]);
 }
 function levelUp(before,after){
-  changeUntil=performance.now()+1000;
-  const T=1000,white='brightness(0) invert(1)',plain='brightness(1) invert(0)';
+
+  const T=760,white='brightness(0) invert(1)',plain='brightness(1) invert(0)';
   const play=(el,frames,o={})=>el.animate(frames,{duration:T,fill:'backwards',id:'level',...o});
   // the old craft turns white, then the two outlines trade places faster and faster
   play(before,[
@@ -277,29 +287,26 @@ const limbs=['a','b'].map(k=>({leg:$(`#soldier [data-leg="${k}"]`),shin:$(`#sold
 function poseSoldier(t){limbs.forEach((l,k)=>{const s=Math.sin(t+k*Math.PI),c=Math.cos(t+k*Math.PI);
   l.leg.setAttribute('transform',`rotate(${-26*s} 60 100)`);l.shin.setAttribute('transform',`rotate(${6+34*Math.max(0,c)} 60 134)`);
   l.arm.setAttribute('transform',`rotate(${24*s} 60 56)`);l.fore.setAttribute('transform',`rotate(${-18-10*Math.max(0,-s)} 59 80)`);});}
-// The scene glides after the scroll: speed builds up and dies down gradually and never exceeds a calm pace.
-// Nothing stops at a harbour; the pace only drops a little while the craft is changing.
-let sail=null,speed=0,sailTime=0,changeUntil=0,cruiseUntil=0;
+// Scrolling stays native and in the visitor's hands: no speed limit, no pauses, no snapping.
+// The scene only rounds off wheel steps, catching up in about 0.4 s with a wheel and almost at once under a finger.
+const CATCH_UP=matchMedia('(pointer:coarse)').matches?35:125;
+let sail=null,sailTime=0;
 function follow(goal,now){
-  const dt=Math.min(50,now-sailTime||16)/16.7;sailTime=now;
-  if(sail===null||reduced){sail=goal;speed=0;return sail;}
-  const gap=goal-sail;if(Math.abs(gap)<.0006&&Math.abs(speed)<.0006){sail=goal;speed=0;return sail;}
-  const cruising=now<cruiseUntil,far=Math.max(0,Math.abs(gap)-.8);
-  const cap=cruising?.012+far*.03:(now<changeUntil?.0042:.0068)+far*.012;
-  const wanted=clamp(gap*(cruising?.1:.07),-cap,cap);
-  speed+=(wanted-speed)*Math.min(1,.12*dt);
-  let next=sail+speed*dt;if((goal-next)*gap<0){next=goal;speed=0;}
-  sail=next;return sail;
+  const dt=Math.min(64,now-sailTime||16);sailTime=now;
+  if(sail===null||reduced)return sail=goal;
+  sail+=(goal-sail)*(1-Math.exp(-dt/CATCH_UP));
+  if(Math.abs(goal-sail)<.0006)sail=goal;
+  return sail;
 }
 // Nearly even travel between harbours, only slightly softer at both ends.
 const glide=t=>lerp(t,ease(t),.3);
 function frame(){
   running=false;
   if(journal.open)return;
-  const raw=clamp(scrollY/maxScroll())*LAST,goal=raw,p=follow(goal,performance.now());phase=p;
+  const goal=reduced?Math.round(chapterAt(scrollY)):chapterAt(scrollY),p=follow(goal,performance.now());phase=p;
   const active=Math.round(p);
   if(active!==current){current=active;updateCopy(current);analytics.depth(current);}
-  const target=getTarget(reduced?Math.round(p):p),smoothing=reduced?1:.13;
+  const target=getTarget(reduced?Math.round(p):p),smoothing=1;
   if(!camera)camera={...target};Object.keys(target).forEach(k=>camera[k]=lerp(camera[k],target[k],smoothing));
   const tx=Math.max(width-1600*camera.scale,camera.cx-camera.x*camera.scale),ty=Math.max(height-2400*camera.scale,camera.cy-camera.y*camera.scale);
   world.style.transform=`translate3d(${tx}px,${ty}px,0) scale(${camera.scale})`;
@@ -314,13 +321,13 @@ function frame(){
   const seaF=clamp(g),walkF=clamp(g-1),roadF=clamp(g-2),airF=clamp(g-3);
   placeVehicle($('#ship'),paths[0],seaF,true);$('#ship').classList.toggle('docked',g>=1);placeCraft(p);
   placeVehicle($('#soldier'),paths[1],walkF);$('#soldier').style.opacity=g>=.97&&g<2.1?String(Math.min(clamp((g-.97)*30),clamp((2.1-g)*8))):'0';
-  poseSoldier(reduced?.6:walkF*75);
+  poseSoldier(reduced?.6:walkF*32);
   placeVehicle($('#motorcycle'),paths[2],roadF);$('#motorcycle').style.opacity=String(Math.min(clamp((g-1.97)*30),clamp((3.05-g)*20)));
   // At the cliff edge the rider leaves the motorcycle and jumps: the canopy opens, then glides across the bay.
   placeVehicle($('#paraglider'),paths[3],airF);$('#paraglider').style.opacity=String(clamp((g-2.99)*20));
   $('#paraglider .canopy').style.transform=`scale(${lerp(.25,1,ease(clamp((g-3)/.16)))},${lerp(.5,1,ease(clamp((g-3)/.1)))})`;
   [seaF,walkF,roadF,airF].forEach((f,i)=>paths[i].traveled.style.strokeDashoffset=paths[i].length*(1-f));
-  $('#route-progress').style.width=raw/LAST*100+'%';
+  $('#route-progress').style.width=p/LAST*100+'%';
   const settled=p===goal&&Object.keys(target).every(k=>Math.abs(camera[k]-target[k])<.04);
   // Dropping will-change at rest lets the browser redraw the map at full sharpness.
   world.style.willChange=settled?'auto':'transform';dirty=false;if(!settled)requestTick();
@@ -334,9 +341,9 @@ const art=$('#atlas-art');const ready=()=>{$('.loading').classList.add('hidden')
 if(art.complete)ready();else{art.addEventListener('load',ready,{once:true});art.addEventListener('error',ready,{once:true});}
 setTimeout(ready,6000);
 const openIndex=chapters.findIndex(c=>c.id===(params.get('open')||pathWork));
-if(openIndex>=0)setTimeout(()=>{window.scrollTo({top:maxScroll()*openIndex/LAST,behavior:'instant'});sail=null;current=openIndex;updateCopy(openIndex,false);const c=chapters[openIndex];if(c.type==='work'||c.type==='contact')setTimeout(()=>openJournal(openIndex,null),250);},80);
+if(openIndex>=0)setTimeout(()=>{window.scrollTo({top:tops[openIndex],behavior:'instant'});sail=null;current=openIndex;updateCopy(openIndex,false);const c=chapters[openIndex];if(c.type==='work'||c.type==='contact')setTimeout(()=>openJournal(openIndex,null),250);},80);
 const hashIndex=openIndex>=0?-1:chapters.findIndex(c=>'#'+c.id===location.hash);
-if(hashIndex>0)setTimeout(()=>{window.scrollTo({top:maxScroll()*hashIndex/LAST,behavior:'instant'});sail=null;requestTick();},60);
+if(hashIndex>0)setTimeout(()=>{window.scrollTo({top:tops[hashIndex],behavior:'instant'});sail=null;requestTick();},60);
 
 // Keep an open language switch usable within the modal without losing its scroll position.
 window.atlas={jump,setLanguage,get state(){return{lang,chapter:current,phase,reduced,drawer:drawerChapter};}};
