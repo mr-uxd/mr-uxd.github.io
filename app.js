@@ -8,8 +8,8 @@ const external = '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path 
 const download = '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3V13M5 8.5L10 13.5L15 8.5M4 17H16" stroke="currentColor" stroke-width="1.4"/></svg>';
 let contact = { email:'mahdirabeie.uxd@gmail.com', linkedin:'https://www.linkedin.com/in/mahdi-rabeie/', resumeUrl:'/Mahdi-Rabeie-Resume.pdf' };
 const ui = {
-  en: { work:'Work',journey:'Journey',contact:'Contact',route:'THE ROUTE',motion:'Motion on',motionOff:'Motion off',scroll:'SCROLL TO EXPLORE',journal:'FIELD NOTES / CAREER JOURNAL',explore:'Explore this chapter',begin:'Begin the journey',next:'Continue the journey',challenge:'The challenge',role:'My contribution',process:'Selected work',outcome:'The outcome',back:'Back to the atlas',read:'Read the field notes',notes:'CAREER FIELD NOTES',chapter:'CHAPTER',currently:'CURRENT CHAPTER',sketch:'AN ATLAS OF EXPERIENCE',close:'Close journal',conversation:'Start a conversation',link:'LinkedIn',index:'THE JOURNEY SO FAR',end:'THE NEXT DESTINATION',open:'Open the next chapter',based:'Results from my resume',military:'Military service',destination:'Next chapter',toStart:'Back to the start',toEnd:'Jump to the end',gallery:'Gallery',contactTitle:'Let’s talk',contactLead:'Tell me about your product, your team, or the problem you want to solve.',name:'Your name',email:'Email',subject:'Subject',message:'Message',send:'Send message',sending:'Sending…',sent:'Thanks! Your message was sent. I’ll get back to you soon.',failed:'Something went wrong. Please try again or reach out directly.',invalid:'Please enter your name, a valid email and a message.',tooMany:'Too many messages. Please try again later.',reach:'Or reach me directly',phone:'Phone',telegram:'Telegram',whatsapp:'WhatsApp',resume:'Resume',resumeAction:'Download resume',dribbble:'Dribbble',behance:'Behance'},
-  fa: { work:'کارها',journey:'مسیر من',contact:'ارتباط',route:'مسیر سفر',motion:'حرکت روشن',motionOff:'حرکت خاموش',scroll:'با اسکرول سفر را شروع کن',journal:'یادداشت‌های سفر / دفترچهٔ کاری',explore:'جزئیات این فصل',begin:'شروع سفر',next:'ادامهٔ سفر',challenge:'مسئله',role:'نقش من',process:'کارهای منتخب',outcome:'نتیجه',back:'بازگشت به نقشه',read:'باز کردن دفترچه',notes:'یادداشت‌های مسیر کاری',chapter:'فصل',currently:'فصل فعلی',sketch:'اطلسی از تجربه‌ها',close:'بستن دفترچه',conversation:'شروع یک گفت‌وگو',link:'لینکدین',index:'مسیر من تا اینجا',end:'مقصد بعدی',open:'رفتن به فصل بعد',based:'نتیجه‌های ثبت‌شده در رزومه',military:'سربازی',destination:'فصل بعدی',toStart:'بازگشت به ابتدای سفر',toEnd:'رفتن به انتهای سفر',gallery:'تصاویر',contactTitle:'بیایید صحبت کنیم',contactLead:'دربارهٔ محصول، تیم یا مسئله‌ای که می‌خواهید حل کنید برایم بنویسید.',name:'نام شما',email:'ایمیل',subject:'موضوع',message:'پیام',send:'ارسال پیام',sending:'در حال ارسال…',sent:'ممنون! پیامتان ارسال شد و به‌زودی پاسخ می‌دهم.',failed:'مشکلی پیش آمد. دوباره تلاش کنید یا مستقیم با من در تماس باشید.',invalid:'لطفاً نام، ایمیل معتبر و متن پیام را وارد کنید.',tooMany:'تعداد پیام‌ها زیاد است. کمی بعد دوباره تلاش کنید.',reach:'یا مستقیم در ارتباط باشید',phone:'تلفن',telegram:'تلگرام',whatsapp:'واتس‌اپ',resume:'رزومه',resumeAction:'دانلود رزومه',dribbble:'دریبل',behance:'بیهنس'}
+  en: { work:'Work',journey:'Journey',contact:'Contact',route:'THE ROUTE',motion:'Motion on',motionOff:'Motion off',scroll:'SCROLL TO EXPLORE',journal:'FIELD NOTES / CAREER JOURNAL',explore:'View project',begin:'Begin the journey',next:'Continue the journey',challenge:'The challenge',role:'My contribution',process:'Selected work',outcome:'The outcome',back:'Back to the atlas',read:'View project',notes:'CAREER FIELD NOTES',chapter:'CHAPTER',currently:'CURRENT CHAPTER',sketch:'AN ATLAS OF EXPERIENCE',close:'Close journal',conversation:'Start a conversation',link:'LinkedIn',index:'THE JOURNEY SO FAR',end:'THE NEXT DESTINATION',open:'Open the next chapter',based:'Results from my resume',military:'Military service',destination:'Next chapter',toStart:'Back to the start',toEnd:'Jump to the end',gallery:'Gallery',contactTitle:'Let’s talk',contactLead:'Tell me about your product, your team, or the problem you want to solve.',name:'Your name',email:'Email',subject:'Subject',message:'Message',send:'Send message',sending:'Sending…',sent:'Thanks! Your message was sent. I’ll get back to you soon.',failed:'Something went wrong. Please try again or reach out directly.',invalid:'Please enter your name, a valid email and a message.',tooMany:'Too many messages. Please try again later.',reach:'Or reach me directly',phone:'Phone',telegram:'Telegram',whatsapp:'WhatsApp',resume:'Resume',resumeAction:'Download resume',dribbble:'Dribbble',behance:'Behance'},
+  fa: { work:'کارها',journey:'مسیر من',contact:'تماس',route:'مسیر سفر',motion:'حرکت روشن',motionOff:'حرکت خاموش',scroll:'با اسکرول سفر را شروع کن',journal:'یادداشت‌های سفر / دفترچهٔ کاری',explore:'دیدن پروژه',begin:'شروع سفر',next:'ادامهٔ سفر',challenge:'مسئله',role:'نقش من',process:'کارهای منتخب',outcome:'نتیجه',back:'بازگشت به نقشه',read:'دیدن پروژه',notes:'یادداشت‌های مسیر کاری',chapter:'فصل',currently:'فصل فعلی',sketch:'اطلسی از تجربه‌ها',close:'بستن دفترچه',conversation:'شروع یک گفت‌وگو',link:'لینکدین',index:'مسیر من تا اینجا',end:'مقصد بعدی',open:'رفتن به فصل بعد',based:'نتیجه‌های ثبت‌شده در رزومه',military:'سربازی',destination:'فصل بعدی',toStart:'بازگشت به ابتدای سفر',toEnd:'رفتن به انتهای سفر',gallery:'تصاویر',contactTitle:'بیایید صحبت کنیم',contactLead:'دربارهٔ محصول، تیم یا مسئله‌ای که می‌خواهید حل کنید برایم بنویسید.',name:'نام شما',email:'ایمیل',subject:'موضوع',message:'پیام',send:'ارسال پیام',sending:'در حال ارسال…',sent:'ممنون! پیامتان ارسال شد و به‌زودی پاسخ می‌دهم.',failed:'مشکلی پیش آمد. دوباره تلاش کنید یا مستقیم با من در تماس باشید.',invalid:'لطفاً نام، ایمیل معتبر و متن پیام را وارد کنید.',tooMany:'تعداد پیام‌ها زیاد است. کمی بعد دوباره تلاش کنید.',reach:'یا مستقیم در ارتباط باشید',phone:'تلفن',telegram:'تلگرام',whatsapp:'واتس‌اپ',resume:'رزومه',resumeAction:'دانلود رزومه',dribbble:'دریبل',behance:'بیهنس'}
 };
 const chapters = [
   { id:'home',type:'intro',name:'Overview',position:[800,490],zoom:.83,
@@ -21,7 +21,7 @@ const chapters = [
   {id:'gaj',type:'work',name:'Gaj',position:[1060,510],marker:[1072,650],zoom:1.05,year:'2022 — 2023',initial:'G',
     en:{eyebrow:'02 / PRODUCT AT SCALE',title:'Different products.<br><em>A clearer experience.</em>',description:'At Gaj, the journey expanded across learning, commerce, and operations—making complex tasks easier to navigate.',tags:['Gajino','Gajmarket','Warehouse management'],lead:'From learning experiences to the systems behind them.',challenge:'Improve distinct user journeys across educational engagement, B2B purchasing, and warehouse operations.',role:'Redesigning interaction flows, applying gamification, and designing operational dashboards and paperless procurement experiences.',projects:[['Gajino','Redesigned gamification experiences, with a 12% increase in dwell time.'],['Gajmarket','Improved the B2B purchasing flow, reducing task completion time by up to 16%.'],['Operations & procurement','Designed a Material Design-based WMS dashboard and paperless B2B procurement experiences.']],outcome:'Measurable improvements in engagement and purchasing efficiency, alongside clearer operational interfaces.',metrics:[['+12%','Dwell time · Gajino'],['Up to 16%','Less time · B2B purchasing']]},
     fa:{eyebrow:'۰۲ / تجربه در مقیاس بزرگ‌تر',title:'محصول‌های متفاوت.<br><em>تجربه‌ای روشن‌تر.</em>',description:'در گاج، مسیر از آموزش به تجارت و عملیات گسترش پیدا کرد؛ با تمرکز بر ساده‌تر کردن کارهای پیچیده.',tags:['گاجینو','گاج‌مارکت','مدیریت انبار'],lead:'از تجربهٔ یادگیری تا سیستم‌های پشت آن.',challenge:'بهبود مسیر کاربران در تعامل آموزشی، خرید B2B و عملیات انبار.',role:'بازطراحی جریان‌های تعاملی، استفاده از گیمیفیکیشن، طراحی داشبوردهای عملیاتی و تجربهٔ تأمین بدون کاغذ.',projects:[['گاجینو','بازطراحی تجربهٔ گیمیفیکیشن با افزایش ۱۲٪ در زمان حضور کاربران.'],['گاج‌مارکت','بهبود جریان خرید B2B با کاهش تا ۱۶٪ در زمان انجام کار.'],['عملیات و تأمین','طراحی داشبورد WMS مبتنی بر Material Design و تجربهٔ تأمین B2B بدون کاغذ.']],outcome:'بهبود قابل‌اندازه‌گیری تعامل و سرعت خرید، همراه با رابط‌های روشن‌تر برای عملیات.',metrics:[['+۱۲٪','زمان حضور · گاجینو'],['تا ۱۶٪','کاهش زمان خرید سازمانی']]}},
-  {id:'dadekavan',type:'work',name:'Dadekavan',position:[510,800],marker:[480,960],zoom:1.08,year:'2023',initial:'D',
+  {id:'dadekavan',side:'left',until:.13,type:'work',name:'Dadekavan',position:[510,800],marker:[480,960],zoom:1.08,year:'2023',initial:'D',
     en:{eyebrow:'03 / DIFFERENT SHORES',title:'New teams.<br><em>Wider horizons.</em>',description:'Remote collaboration and international projects brought new perspectives, new constraints, and new ways of working.',tags:['Remote collaboration','Responsive web','International projects'],lead:'Working across distances, designing across contexts.',challenge:'Adapt web experiences to different project needs while collaborating remotely.',role:'Responsive web and landing-page design, working with agile teams on international projects.',projects:[['Responsive experiences','Designed landing pages and web interfaces that adapt across screen sizes.'],['Remote teamwork','Collaborated within agile workflows on international projects.']],outcome:'A broader perspective on collaboration, responsive interfaces, and designing in different project contexts.'},
     fa:{eyebrow:'۰۳ / افق‌های تازه',title:'تیم‌های تازه.<br><em>افق‌های وسیع‌تر.</em>',description:'همکاری ریموت و پروژه‌های بین‌المللی، دیدگاه‌ها، محدودیت‌ها و شیوه‌های تازه‌ای از کار کردن را به مسیرم اضافه کردند.',tags:['همکاری ریموت','وب واکنش‌گرا','پروژه‌های بین‌المللی'],lead:'همکاری از فاصله‌های دور، طراحی در زمینه‌های متفاوت.',challenge:'تطبیق تجربه‌های وب با نیاز پروژه‌های مختلف در همکاری ریموت.',role:'طراحی وب واکنش‌گرا و لندینگ‌پیج، همکاری با تیم‌های اجایل در پروژه‌های بین‌المللی.',projects:[['تجربه‌های واکنش‌گرا','طراحی لندینگ‌پیج و رابط وب برای اندازه‌های مختلف صفحه.'],['همکاری ریموت','همکاری در فرایندهای اجایل برای پروژه‌های بین‌المللی.']],outcome:'دیدگاهی گسترده‌تر دربارهٔ همکاری، رابط‌های واکنش‌گرا و طراحی در زمینه‌های مختلف.'}},
   {id:'odcc',type:'work',name:'ODCC',position:[1150,1020],marker:[1150,1140],zoom:1.05,year:'2024 — 2025',initial:'O',
@@ -87,10 +87,6 @@ const baseUrl = l => l === 'fa' ? '/?fa' : '/';
 const workUrl = (l,id) => baseUrl(l)+(l==='fa'?'&':'?')+'open='+encodeURIComponent(id)+(id==='sanaap'&&new URLSearchParams(location.search).get('study')==='system'?'&study=system':'');
 const setUrl = url => history.replaceState(null,'',url);
 const firstOf = (...types) => chapters.find(c => types.includes(c.type));
-[['work', firstOf('work')], ['journey', firstOf('break', 'outro')], ['contact', firstOf('contact')]].forEach(([k, c]) => {
-  const a = document.querySelector(`.header-nav [data-t="${k}"]`);
-  if (a) { if (c) a.setAttribute('href', '#' + c.id); else a.hidden = true; }
-});
 
 const analytics = {open(){},depth(){}};
 let lang = 'en';
@@ -111,7 +107,7 @@ const nav = $('#chapter-nav');
 function labelFor(i){return chapters[i].label?.[lang]||chapters[i].name;}
 function buildMarkers(){
   $('#map-markers').replaceChildren();
-  markers.forEach(m=>{const el=document.createElement('button');el.type='button';el.className='map-marker';el.setAttribute('aria-label',`${labelFor(m.i)} — ${ui[lang].explore}`);el.innerHTML=`<span class="marker-dot"></span><span class="marker-label"><strong>${labelFor(m.i).toUpperCase()}</strong><small>${pad(m.i)} / ${(m.c[lang].eyebrow||'').split(' / ')[1] || ''}</small><span class="marker-action">${ui[lang].explore} ↗</span></span>`;el.addEventListener('click',()=>{if(isWork(m.i)||m.c.type==='contact')openJournal(m.i,el);else jump(m.i);});$('#map-markers').append(el);m.el=el;});
+  markers.forEach(m=>{const el=document.createElement('button');el.type='button';const opens=isWork(m.i)||m.c.type==='contact';el.className='map-marker'+(opens?' opens':'');el.setAttribute('aria-label',opens?`${labelFor(m.i)} — ${ui[lang][isWork(m.i)?'explore':'conversation']}`:labelFor(m.i));el.innerHTML=`<span class="marker-dot"></span><span class="marker-label"><strong>${labelFor(m.i).toUpperCase()}</strong><small>${pad(m.i)} / ${(m.c[lang].eyebrow||'').split(' / ')[1] || ''}</small>${opens?`<span class="marker-action">${ui[lang][isWork(m.i)?'explore':'conversation']}${arrow}</span>`:''}</span>`;el.addEventListener('click',()=>{if(isWork(m.i)||m.c.type==='contact')openJournal(m.i,el);else jump(m.i);});$('#map-markers').append(el);m.el=el;});
 }
 function buildNav(){nav.innerHTML=navIndexes.map(i=>`<button type="button" data-index="${i}" aria-label="${labelFor(i)}">${labelFor(i)}</button>`).join('');nav.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>jump(Number(b.dataset.index))));}
 function resumeButton(){const url=safeUrl(contact.resumeUrl||'');return url?`<a class="button outline" href="${esc(url)}" download>${ui[lang].resumeAction}${download}</a>`:'';}
@@ -148,7 +144,7 @@ function setLanguage(value){
   buildMarkers();buildNav();updateCopy(Math.max(current,0),false);if(journal.open&&drawerChapter!==null)renderJournal(drawerChapter);dirty=true;requestTick();
 }
 function maxScroll(){return Math.max(1,document.documentElement.scrollHeight-height);}
-function jump(i){if(journal.open)closeJournal();window.scrollTo({top:maxScroll()*i/LAST,behavior:reduced?'instant':'smooth'});history.replaceState(null,'','#'+chapters[i].id);}
+function jump(i){if(journal.open){closeJournal(()=>jump(i));return;}window.scrollTo({top:maxScroll()*i/LAST,behavior:reduced?'instant':'smooth'});history.replaceState(null,'','#'+chapters[i].id);}
 function esc(s){return String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
 function safeUrl(u){return /^(https?:|mailto:|tel:|\/)/i.test(u)?u:'';}
 function contactLinks(){
@@ -158,17 +154,18 @@ function contactLinks(){
     ['phone',contact.phone,v=>'tel:'+digits(v)],
     ['telegram',contact.telegram,v=>/^https?:/i.test(v)?v:'https://t.me/'+handle(v)],
     ['whatsapp',contact.whatsapp,v=>/^https?:/i.test(v)?v:'https://wa.me/'+digits(v).replace('+','')],
-    ['link',contact.linkedin,v=>v],['dribbble',contact.dribbble,v=>v],['behance',contact.behance,v=>v],['resume',contact.resumeUrl,v=>v]
+    ['link',contact.linkedin,v=>v],['dribbble',contact.dribbble,v=>v],['behance',contact.behance,v=>v]
   ].filter(x=>x[1]);
   return items.map(([k,v,href])=>{const url=safeUrl(href(v));if(!url)return '';const ext=/^https?:|^\/uploads|\.pdf$/i.test(url);return `<a class="contact-link" href="${esc(url)}"${ext?' target="_blank" rel="noopener noreferrer"':''}><span>${ui[lang][k]}</span><strong dir="ltr">${esc(k==='resume'?'PDF':k==='link'||k==='dribbble'||k==='behance'?url.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''):v)}</strong></a>`;}).join('');
 }
 function renderContact(i){
+  journal.dataset.theme='dune';
   const t=ui[lang];
-  $('#journal-content').innerHTML=`<div class="journal-inner"><div class="journal-kicker"><span>${t.chapter} ${pad(i)}</span><span>${t.end}</span></div><h2 id="journal-title">${t.contactTitle}</h2><p class="journal-lead">${t.contactLead}</p><section class="journal-section"><div class="contact-links">${contactLinks()}</div></section></div>`;
+  $('#journal-content').innerHTML=`<div class="journal-inner"><div class="journal-kicker"><span>${t.chapter} ${pad(i)}</span><span>${t.end}</span></div><h2 id="journal-title">${t.contactTitle}</h2><p class="journal-lead">${t.contactLead}</p><section class="journal-section"><div class="contact-links">${contactLinks()}</div><div class="contact-resume">${resumeButton()}</div></section></div>`;
 }
 const cases = {gaj:['Gaj-Market-2219ec314dff80a2b930f145098a0d26','Gaj Market'],odcc:['Suggestion-System-20f9ec314dff813dacfec55cf82959cb','ODCC']};
 function renderJournal(i){
-  if(chapters[i].id==='sanaap'){journal.dataset.theme='dune';return sanaap(document.querySelector('#journal-content'),lang,()=>{closeJournal();jump(i+1)});}
+  if(chapters[i].id==='sanaap'){journal.dataset.theme='dune';return sanaap(document.querySelector('#journal-content'),lang,()=>jump(i+1));}
   if(chapters[i].type==='contact')return renderContact(i);
   const c=chapters[i], d=c[lang];
   journal.dataset.theme=c.theme||'dune';
@@ -186,7 +183,7 @@ function renderJournal(i){
     a.className='button'; a.target='_blank'; a.rel='noopener noreferrer';
     $('.journal-footer').before(a);
   }
-  $('#journal-next').addEventListener('click',()=>{closeJournal();jump(Math.min(i+1,LAST));});
+  $('#journal-next').addEventListener('click',()=>jump(Math.min(i+1,LAST)));
 }
 function openJournal(i,trigger){
   if(isWork(i)&&!journal.open){setUrl(workUrl(lang,chapters[i].id));document.title=`${labelFor(i)} — ${seo?.['title_'+lang]||document.title}`;}
@@ -194,14 +191,23 @@ function openJournal(i,trigger){
   lastTrigger=trigger;drawerChapter=i;drawerScroll=scrollY;renderJournal(i);analytics.open(i);
   const gutter=innerWidth-document.documentElement.clientWidth;
   document.body.style.position='fixed';document.body.style.top=`-${drawerScroll}px`;document.body.style.width='100%';document.body.style.paddingRight=`${gutter}px`;
-  journal.showModal();journal.scrollTop=0;$('#close-journal').focus({preventScroll:true});
+  journal.classList.remove('closing');journal.showModal();$('#scroll-sheet').scrollTop=0;$('#close-journal').focus({preventScroll:true});
 }
 function restoreScroll(){
   if(new URLSearchParams(location.search).has('open')){setUrl(baseUrl(lang)+(drawerChapter!==null?'#'+chapters[drawerChapter].id:''));if(seo?.['title_'+lang])document.title=seo['title_'+lang];}document.body.style.position='';document.body.style.top='';document.body.style.width='';document.body.style.paddingRight='';window.scrollTo({top:drawerScroll,behavior:'instant'});drawerChapter=null;lastTrigger?.focus({preventScroll:true});dirty=true;requestTick();}
-function closeJournal(){if(journal.open)journal.close();}
-journal.addEventListener('close',restoreScroll);
+// The scroll rolls back to its middle before the dialog closes; `then` runs once the page is scrollable again.
+let afterClose=null;
+function closeJournal(then){
+  if(!journal.open)return;
+  if(typeof then==='function')afterClose=then;
+  if(journal.classList.contains('closing'))return;
+  if(reduced){journal.close();return;}
+  journal.classList.add('closing');setTimeout(()=>journal.close(),560);
+}
+journal.addEventListener('cancel',e=>{e.preventDefault();closeJournal();});
+journal.addEventListener('close',()=>{journal.classList.remove('closing');restoreScroll();const run=afterClose;afterClose=null;run?.();});
 journal.addEventListener('click',e=>{const r=journal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeJournal();});
-$('#close-journal').addEventListener('click',closeJournal);
+$('#close-journal').addEventListener('click',()=>closeJournal());
 // At the start the compass jumps to the end of the journey; anywhere else it returns to the start.
 function atStart(){return Math.max(current,0)===0;}
 function compassLabel(){const t=atStart()?ui[lang].toEnd:ui[lang].toStart;$('#compass').setAttribute('aria-label',t);$('#compass').title=t;}
@@ -209,7 +215,7 @@ $('#compass').addEventListener('click',()=>jump(atStart()?LAST:0));
 $('#lang-en').addEventListener('click',()=>setLanguage('en'));$('#lang-fa').addEventListener('click',()=>setLanguage('fa'));
 document.querySelectorAll('[data-journal-lang]').forEach(b=>b.addEventListener('click',()=>setLanguage(b.dataset.journalLang)));
 $('#motion-toggle').addEventListener('click',()=>{reduced=!reduced;document.body.classList.toggle('reduced',reduced);$('#motion-toggle').setAttribute('aria-pressed',reduced);$('#motion-toggle').querySelector('span').textContent=reduced?ui[lang].motionOff:ui[lang].motion;dirty=true;requestTick();});
-document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const i=chapters.findIndex(c=>'#'+c.id===a.getAttribute('href'));if(i>=0){e.preventDefault();jump(i);}}));
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{if(a.hasAttribute('data-open-contact')){e.preventDefault();openJournal(chapters.findIndex(c=>c.type==='contact'),a);return;}const i=chapters.findIndex(c=>'#'+c.id===a.getAttribute('href'));if(i>=0){e.preventDefault();jump(i);}}));
 
 function getTarget(p){
   const first=Math.floor(p),next=Math.min(first+1,LAST),t=ease(p-first),mobile=width<=760;
@@ -218,11 +224,55 @@ function getTarget(p){
   let scale=lerp(chapters[first].zoom,chapters[next].zoom,t)*base;
   if(p<1){scale=lerp(mobile?base*.83:Math.max(width/1600,height/1050),chapters[1].zoom*base,ease(p));}
   const introWeight=1-clamp(p);
-  const cx=lerp(width*(mobile?.62:.70),width*.53,introWeight),cy=lerp(height*(mobile?.77:.59),height*(mobile?.65:.56),introWeight);
+  const cx=lerp(width*(mobile?.62:.70),width*.53,introWeight),cy=lerp(height*(mobile?.70:.59),height*(mobile?.65:.56),introWeight);
   return{x,y,scale,cx,cy};
 }
+// Growing up at sea: swim to the first stop, raft to the second, small boat to the third, then the ship.
+// Shortly after each stop the traveller levels up into the next craft.
+const crafts=['swimmer','raft','boat','ship'].map(n=>$('#ship .craft-'+n));
+let craftStage=-1,levelTimer=0,restTimer=0;
+function placeCraft(p){
+  const stage=p<1.3?0:p<2.3?1:p<3.14?2:3;
+  $('.ship-wake').style.opacity=.7*clamp((p-1.3)/2.5);
+  if(stage===craftStage)return;
+  const from=craftStage;craftStage=stage;
+  crafts.forEach((el,k)=>{el.getAnimations().forEach(a=>{if(a.id==='level')a.cancel();});el.style.opacity=k===stage?1:0;el.classList.toggle('on',k===stage);});
+  clearTimeout(levelTimer);$('#levelup').replaceChildren();document.body.classList.remove('leveling');
+  if(from>=0&&stage>from&&!reduced)levelUp(crafts[from],crafts[stage],stage+1);
+}
+function levelUp(before,after,level){
+  const T=1250,white='brightness(0) invert(1)',plain='brightness(1) invert(0)';
+  const play=(el,frames,o={})=>el.animate(frames,{duration:T,fill:'backwards',id:'level',...o});
+  // the old craft turns white, then the two outlines trade places faster and faster
+  play(before,[
+    {opacity:1,filter:plain,scale:'1',offset:0},{opacity:1,filter:white,scale:'1.06',offset:.2},
+    {opacity:1,filter:white,scale:'.95',offset:.279},{opacity:0,filter:white,scale:'.95',offset:.28},{opacity:0,filter:white,offset:.359},
+    {opacity:1,filter:white,scale:'1.05',offset:.36},{opacity:1,filter:white,offset:.419},{opacity:0,filter:white,offset:.42},
+    {opacity:0,filter:white,offset:.469},{opacity:1,filter:white,scale:'1.1',offset:.47},{opacity:1,filter:white,offset:.509},{opacity:0,filter:white,offset:.51},{opacity:0,offset:1}]);
+  play(after,[
+    {opacity:0,filter:white,scale:'.7',offset:0},{opacity:0,filter:white,scale:'.72',offset:.279},{opacity:1,filter:white,scale:'.74',offset:.28},{opacity:1,filter:white,offset:.359},
+    {opacity:0,filter:white,offset:.36},{opacity:0,filter:white,scale:'.82',offset:.419},{opacity:1,filter:white,scale:'.84',offset:.42},{opacity:1,filter:white,offset:.469},{opacity:0,filter:white,offset:.47},{opacity:0,filter:white,scale:'.9',offset:.509},
+    {opacity:1,filter:white,scale:'.95',offset:.51},{opacity:1,filter:white,scale:'1.32',offset:.62,easing:'ease-out'},{opacity:1,filter:plain,scale:'.94',offset:.8},{opacity:1,filter:plain,scale:'1',offset:1}]);
+  const fx=$('#levelup'),add=(cls,frames,o)=>{const el=document.createElement('i');el.className=cls;fx.append(el);play(el,frames,{fill:'forwards',...o});return el;};
+  add('lv-glow',[{opacity:0,scale:'.3'},{opacity:.9,scale:'1',offset:.5},{opacity:0,scale:'1.5'}],{});
+  add('lv-ring',[{opacity:1,scale:'.2'},{opacity:0,scale:'1'}],{delay:T*.5,duration:750,easing:'cubic-bezier(.1,.7,.3,1)'});
+  add('lv-ring thin',[{opacity:.9,scale:'.2'},{opacity:0,scale:'1.4'}],{delay:T*.56,duration:900,easing:'cubic-bezier(.1,.7,.3,1)'});
+  for(let k=0;k<16;k++){
+    const a=k/16*Math.PI*2+(k%2)*.12,r=k%2?104:72,x=Math.cos(a),y=Math.sin(a);
+    // light gathers first, then bursts
+    if(k%2)add('lv-spark small',[{opacity:0,translate:`${x*80}px ${y*80}px`},{opacity:1,offset:.4},{opacity:0,translate:`${x*8}px ${y*8}px`}],{duration:T*.5,delay:k*10,easing:'ease-in'});
+    add('lv-spark'+(k%2?' small':''),[{opacity:1,translate:`${x*14}px ${y*14}px`,scale:'.4',rotate:'0deg'},{opacity:1,scale:'1.2',offset:.4},{opacity:0,translate:`${x*r}px ${y*r}px`,scale:'.3',rotate:'120deg'}],{delay:T*.52,duration:820+k%3*90,easing:'cubic-bezier(.1,.75,.3,1)'});
+  }
+  const tag=add('lv-tag',[{opacity:0,translate:'-50% 14px',scale:'.7'},{opacity:1,translate:'-50% -8px',scale:'1.12',offset:.16},{opacity:1,translate:'-50% -12px',scale:'1',offset:.75},{opacity:0,translate:'-50% -34px'}],{delay:T*.56,duration:1700,easing:'ease-out'});
+  tag.textContent=lang==='fa'?'مرحلهٔ '+level.toLocaleString('fa-IR'):'LEVEL '+level;
+  document.body.classList.add('leveling');
+  levelTimer=setTimeout(()=>{fx.replaceChildren();document.body.classList.remove('leveling');},T*.56+1750);
+}
+// Strokes run at full pace while the visitor scrolls and ease off when the page rests.
+function pace(rate){crafts.forEach(el=>el.getAnimations().forEach(a=>{if(a.animationName==='row')a.playbackRate=rate;}));}
+window.addEventListener('scroll',()=>{pace(1);clearTimeout(restTimer);restTimer=setTimeout(()=>pace(.45),500);},{passive:true});
 function interpolateStops(p,stops){const i=Math.min(Math.floor(p),stops.length-2);return lerp(stops[i],stops[i+1],ease(p-i));}
-function placeVehicle(el,path,f,rotate=false){const d=path.length*clamp(f),pt=path.path.getPointAtLength(d),p2=path.path.getPointAtLength(Math.min(path.length,d+3)),p1=path.path.getPointAtLength(Math.max(0,d-3));const angle=Math.atan2(p2.y-p1.y,p2.x-p1.x)*180/Math.PI;el.style.left=pt.x+'px';el.style.top=pt.y+'px';el.style.transform=`translate(-50%,${el.id==='ship'?'-50%':el.id==='motorcycle'?'-85%':'-94%'}) rotate(${rotate?angle+90:0}deg)`;const flip={motorcycle:'img',soldier:'svg',paraglider:'.glider-sway'}[el.id];if(flip&&Math.abs(p2.x-p1.x)>.2)el.querySelector(flip).style.scale=p2.x<p1.x?'-1 1':'1 1';return pt;}
+function placeVehicle(el,path,f,rotate=false){const d=path.length*clamp(f),pt=path.path.getPointAtLength(d),p2=path.path.getPointAtLength(Math.min(path.length,d+3)),p1=path.path.getPointAtLength(Math.max(0,d-3));const angle=Math.atan2(p2.y-p1.y,p2.x-p1.x)*180/Math.PI;el.style.left=pt.x+'px';el.style.top=pt.y+'px';el.style.transform=`translate(-50%,${el.id==='ship'?'-50%':el.id==='motorcycle'?'-85%':'-94%'}) rotate(${rotate?angle+90:0}deg)`;if(el.id==='ship')el.style.setProperty('--turn',angle+90+'deg');const flip={motorcycle:'img',soldier:'svg',paraglider:'.glider-sway'}[el.id];if(flip&&Math.abs(p2.x-p1.x)>.2)el.querySelector(flip).style.scale=p2.x<p1.x?'-1 1':'1 1';return pt;}
 // Walk cycle: thighs and shins swing in opposite phase, arms counter-swing.
 const limbs=['a','b'].map(k=>({leg:$(`#soldier [data-leg="${k}"]`),shin:$(`#soldier [data-leg="${k}"] .shin`),arm:$(`#soldier [data-arm="${k}"]`),fore:$(`#soldier [data-arm="${k}"] .fore`)}));
 function poseSoldier(t){limbs.forEach((l,k)=>{const s=Math.sin(t+k*Math.PI),c=Math.cos(t+k*Math.PI);
@@ -240,13 +290,14 @@ function frame(){
   world.style.transform=`translate3d(${tx}px,${ty}px,0) scale(${camera.scale})`;
   markers.forEach(m=>{const x=tx+m.c.marker[0]*camera.scale,y=ty+m.c.marker[1]*camera.scale;
     m.el.style.left=x+'px';m.el.style.top=y+'px';
-    m.el.classList.toggle('label-left',x>width*(width<=760?.60:.78));
+    m.el.classList.toggle('label-left',m.c.side==='left'||x>width*(width<=760?.50:.78));
     const excluded=width>760?(x<width*.46||x>width-25||y<120||y>height-130):(y<height*.50||x<22||x>width-25||y>height-110);
+    m.el.classList.toggle('arrived',(q=>q>-.25&&q<(m.c.until||.25))((reduced?Math.round(p):p)-m.i));
     m.el.classList.toggle('hidden',excluded||Math.abs(m.i-p)>2.2);m.el.inert=excluded||Math.abs(m.i-p)>2.2;
   });
   const g=interpolateStops(clamp(p,0,LAST),stops);
   const seaF=clamp(g),walkF=clamp(g-1),roadF=clamp(g-2),airF=clamp(g-3);
-  placeVehicle($('#ship'),paths[0],seaF,true);$('#ship').classList.toggle('docked',g>=1);
+  placeVehicle($('#ship'),paths[0],seaF,true);$('#ship').classList.toggle('docked',g>=1);placeCraft(p);
   placeVehicle($('#soldier'),paths[1],walkF);$('#soldier').style.opacity=g>=.97&&g<2.1?String(Math.min(clamp((g-.97)*30),clamp((2.1-g)*8))):'0';
   poseSoldier(reduced?.6:walkF*75);
   placeVehicle($('#motorcycle'),paths[2],roadF);$('#motorcycle').style.opacity=String(Math.min(clamp((g-1.97)*30),clamp((3.05-g)*20)));
