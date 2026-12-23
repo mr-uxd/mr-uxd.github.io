@@ -408,7 +408,8 @@ html:not([data-letter="navy"]) .journal[data-theme]{--theme-paper:#f1e7d4;--them
 .journal[data-theme] .journal-top{position:relative;background:none;margin:0 var(--gap);padding:34px 12px 10px;border-bottom:1px solid var(--hair);color:var(--theme-muted)}
 .journal-top #close-journal{min-width:44px;min-height:44px}
 .scroll-sheet{position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;outline:0;margin:0 var(--gap) calc(var(--r)/2)}
-.scroll-sheet::-webkit-scrollbar{width:5px}.scroll-sheet::-webkit-scrollbar-track{background:transparent}.scroll-sheet::-webkit-scrollbar-thumb{background:var(--tick);border-radius:9px}
+@supports selector(::-webkit-scrollbar){.scroll-sheet{scrollbar-width:auto;scrollbar-color:auto}}
+.scroll-sheet::-webkit-scrollbar{width:5px}.scroll-sheet::-webkit-scrollbar-button{display:none}.scroll-sheet::-webkit-scrollbar-track{background:transparent}.scroll-sheet::-webkit-scrollbar-thumb{background:var(--tick);border-radius:9px}
 @supports not selector(::-webkit-scrollbar){.scroll-sheet{scrollbar-width:thin;scrollbar-color:var(--tick) transparent}}
 
 /* Content follows the page: coral rule, large title, hairlines, square tags */
@@ -503,6 +504,8 @@ body.leveling .map-marker:not(.arrived) .marker-label{opacity:0}
 .lv-ring.thin{border-width:1.5px;box-shadow:none;border-color:var(--coral)}
 .lv-spark{width:18px;height:18px;margin:-9px;background:#fff3d6;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
 .lv-spark.small{width:11px;height:11px;margin:-5.5px;background:var(--coral)}
-.lv-tag{left:0;bottom:62px;white-space:nowrap;font:600 21px/1.4 Georgia,serif;letter-spacing:2px;color:#fff1d0;text-shadow:0 0 10px rgba(247,119,77,.9),0 2px 5px #081e2d,0 0 2px #081e2d}
-body.fa .lv-tag{font-family:var(--fa-font);letter-spacing:0;font-size:23px;direction:rtl}
 @media(max-width:760px){.map-marker.opens.arrived .marker-label{translate:0 -72px}}
+
+/* Longer legs, so each turn of the wheel moves the map a little */
+.scroll-track section:not(:last-child){height:270svh}
+@media(max-width:760px){.scroll-track section:not(:last-child){height:210svh}}

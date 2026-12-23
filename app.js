@@ -144,7 +144,7 @@ function setLanguage(value){
   buildMarkers();buildNav();updateCopy(Math.max(current,0),false);if(journal.open&&drawerChapter!==null)renderJournal(drawerChapter);dirty=true;requestTick();
 }
 function maxScroll(){return Math.max(1,document.documentElement.scrollHeight-height);}
-function jump(i){if(journal.open){closeJournal(()=>jump(i));return;}window.scrollTo({top:maxScroll()*i/LAST,behavior:reduced?'instant':'smooth'});history.replaceState(null,'','#'+chapters[i].id);}
+function jump(i){if(journal.open){closeJournal(()=>jump(i));return;}cruiseUntil=performance.now()+4000;window.scrollTo({top:maxScroll()*i/LAST,behavior:reduced?'instant':'smooth'});history.replaceState(null,'','#'+chapters[i].id);}
 function esc(s){return String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
 function safeUrl(u){return /^(https?:|mailto:|tel:|\/)/i.test(u)?u:'';}
 function contactLinks(){
@@ -218,7 +218,7 @@ $('#motion-toggle').addEventListener('click',()=>{reduced=!reduced;document.body
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{if(a.hasAttribute('data-open-contact')){e.preventDefault();openJournal(chapters.findIndex(c=>c.type==='contact'),a);return;}const i=chapters.findIndex(c=>'#'+c.id===a.getAttribute('href'));if(i>=0){e.preventDefault();jump(i);}}));
 
 function getTarget(p){
-  const first=Math.floor(p),next=Math.min(first+1,LAST),t=ease(p-first),mobile=width<=760;
+  const first=Math.floor(p),next=Math.min(first+1,LAST),t=glide(p-first),mobile=width<=760;
   let x=lerp(chapters[first].position[0],chapters[next].position[0],t),y=lerp(chapters[first].position[1],chapters[next].position[1],t);
   const base=mobile?Math.min(width/590,height/890):Math.min(width/1350,height/780);
   let scale=lerp(chapters[first].zoom,chapters[next].zoom,t)*base;
@@ -228,20 +228,21 @@ function getTarget(p){
   return{x,y,scale,cx,cy};
 }
 // Growing up at sea: swim to the first stop, raft to the second, small boat to the third, then the ship.
-// Shortly after each stop the traveller levels up into the next craft.
+// The change happens in the harbour, while the scene is holding there.
 const crafts=['swimmer','raft','boat','ship'].map(n=>$('#ship .craft-'+n));
 let craftStage=-1,levelTimer=0,restTimer=0;
 function placeCraft(p){
-  const stage=p<1.3?0:p<2.3?1:p<3.14?2:3;
-  $('.ship-wake').style.opacity=.7*clamp((p-1.3)/2.5);
+  const stage=clamp(Math.floor(p+.08),0,3);
+  $('.ship-wake').style.opacity=.7*clamp((p-1)/2.5);
   if(stage===craftStage)return;
   const from=craftStage;craftStage=stage;
   crafts.forEach((el,k)=>{el.getAnimations().forEach(a=>{if(a.id==='level')a.cancel();});el.style.opacity=k===stage?1:0;el.classList.toggle('on',k===stage);});
   clearTimeout(levelTimer);$('#levelup').replaceChildren();document.body.classList.remove('leveling');
-  if(from>=0&&stage>from&&!reduced)levelUp(crafts[from],crafts[stage],stage+1);
+  if(from>=0&&stage>from&&!reduced)levelUp(crafts[from],crafts[stage]);
 }
-function levelUp(before,after,level){
-  const T=1250,white='brightness(0) invert(1)',plain='brightness(1) invert(0)';
+function levelUp(before,after){
+  changeUntil=performance.now()+1000;
+  const T=1000,white='brightness(0) invert(1)',plain='brightness(1) invert(0)';
   const play=(el,frames,o={})=>el.animate(frames,{duration:T,fill:'backwards',id:'level',...o});
   // the old craft turns white, then the two outlines trade places faster and faster
   play(before,[
@@ -263,25 +264,39 @@ function levelUp(before,after,level){
     if(k%2)add('lv-spark small',[{opacity:0,translate:`${x*80}px ${y*80}px`},{opacity:1,offset:.4},{opacity:0,translate:`${x*8}px ${y*8}px`}],{duration:T*.5,delay:k*10,easing:'ease-in'});
     add('lv-spark'+(k%2?' small':''),[{opacity:1,translate:`${x*14}px ${y*14}px`,scale:'.4',rotate:'0deg'},{opacity:1,scale:'1.2',offset:.4},{opacity:0,translate:`${x*r}px ${y*r}px`,scale:'.3',rotate:'120deg'}],{delay:T*.52,duration:820+k%3*90,easing:'cubic-bezier(.1,.75,.3,1)'});
   }
-  const tag=add('lv-tag',[{opacity:0,translate:'-50% 14px',scale:'.7'},{opacity:1,translate:'-50% -8px',scale:'1.12',offset:.16},{opacity:1,translate:'-50% -12px',scale:'1',offset:.75},{opacity:0,translate:'-50% -34px'}],{delay:T*.56,duration:1700,easing:'ease-out'});
-  tag.textContent=lang==='fa'?'مرحلهٔ '+level.toLocaleString('fa-IR'):'LEVEL '+level;
   document.body.classList.add('leveling');
   levelTimer=setTimeout(()=>{fx.replaceChildren();document.body.classList.remove('leveling');},T*.56+1750);
 }
 // Strokes run at full pace while the visitor scrolls and ease off when the page rests.
 function pace(rate){crafts.forEach(el=>el.getAnimations().forEach(a=>{if(a.animationName==='row')a.playbackRate=rate;}));}
 window.addEventListener('scroll',()=>{pace(1);clearTimeout(restTimer);restTimer=setTimeout(()=>pace(.45),500);},{passive:true});
-function interpolateStops(p,stops){const i=Math.min(Math.floor(p),stops.length-2);return lerp(stops[i],stops[i+1],ease(p-i));}
+function interpolateStops(p,stops){const i=Math.min(Math.floor(p),stops.length-2);return lerp(stops[i],stops[i+1],glide(p-i));}
 function placeVehicle(el,path,f,rotate=false){const d=path.length*clamp(f),pt=path.path.getPointAtLength(d),p2=path.path.getPointAtLength(Math.min(path.length,d+3)),p1=path.path.getPointAtLength(Math.max(0,d-3));const angle=Math.atan2(p2.y-p1.y,p2.x-p1.x)*180/Math.PI;el.style.left=pt.x+'px';el.style.top=pt.y+'px';el.style.transform=`translate(-50%,${el.id==='ship'?'-50%':el.id==='motorcycle'?'-85%':'-94%'}) rotate(${rotate?angle+90:0}deg)`;if(el.id==='ship')el.style.setProperty('--turn',angle+90+'deg');const flip={motorcycle:'img',soldier:'svg',paraglider:'.glider-sway'}[el.id];if(flip&&Math.abs(p2.x-p1.x)>.2)el.querySelector(flip).style.scale=p2.x<p1.x?'-1 1':'1 1';return pt;}
 // Walk cycle: thighs and shins swing in opposite phase, arms counter-swing.
 const limbs=['a','b'].map(k=>({leg:$(`#soldier [data-leg="${k}"]`),shin:$(`#soldier [data-leg="${k}"] .shin`),arm:$(`#soldier [data-arm="${k}"]`),fore:$(`#soldier [data-arm="${k}"] .fore`)}));
 function poseSoldier(t){limbs.forEach((l,k)=>{const s=Math.sin(t+k*Math.PI),c=Math.cos(t+k*Math.PI);
   l.leg.setAttribute('transform',`rotate(${-26*s} 60 100)`);l.shin.setAttribute('transform',`rotate(${6+34*Math.max(0,c)} 60 134)`);
   l.arm.setAttribute('transform',`rotate(${24*s} 60 56)`);l.fore.setAttribute('transform',`rotate(${-18-10*Math.max(0,-s)} 59 80)`);});}
+// The scene glides after the scroll: speed builds up and dies down gradually and never exceeds a calm pace.
+// Nothing stops at a harbour; the pace only drops a little while the craft is changing.
+let sail=null,speed=0,sailTime=0,changeUntil=0,cruiseUntil=0;
+function follow(goal,now){
+  const dt=Math.min(50,now-sailTime||16)/16.7;sailTime=now;
+  if(sail===null||reduced){sail=goal;speed=0;return sail;}
+  const gap=goal-sail;if(Math.abs(gap)<.0006&&Math.abs(speed)<.0006){sail=goal;speed=0;return sail;}
+  const cruising=now<cruiseUntil,far=Math.max(0,Math.abs(gap)-.8);
+  const cap=cruising?.012+far*.03:(now<changeUntil?.0042:.0068)+far*.012;
+  const wanted=clamp(gap*(cruising?.1:.07),-cap,cap);
+  speed+=(wanted-speed)*Math.min(1,.12*dt);
+  let next=sail+speed*dt;if((goal-next)*gap<0){next=goal;speed=0;}
+  sail=next;return sail;
+}
+// Nearly even travel between harbours, only slightly softer at both ends.
+const glide=t=>lerp(t,ease(t),.3);
 function frame(){
   running=false;
   if(journal.open)return;
-  const p=clamp(scrollY/maxScroll())*LAST;phase=p;
+  const raw=clamp(scrollY/maxScroll())*LAST,goal=raw,p=follow(goal,performance.now());phase=p;
   const active=Math.round(p);
   if(active!==current){current=active;updateCopy(current);analytics.depth(current);}
   const target=getTarget(reduced?Math.round(p):p),smoothing=reduced?1:.13;
@@ -290,9 +305,9 @@ function frame(){
   world.style.transform=`translate3d(${tx}px,${ty}px,0) scale(${camera.scale})`;
   markers.forEach(m=>{const x=tx+m.c.marker[0]*camera.scale,y=ty+m.c.marker[1]*camera.scale;
     m.el.style.left=x+'px';m.el.style.top=y+'px';
-    m.el.classList.toggle('label-left',m.c.side==='left'||x>width*(width<=760?.50:.78));
+    m.el.classList.toggle('arrived',(q=>q>-.2&&q<(m.c.until||.2))((reduced?Math.round(p):p)-m.i));
+    m.el.classList.toggle('label-left',m.c.side==='left'||(x>width*(width<=760?.50:.78)&&!(width>760&&m.el.classList.contains('arrived')&&x+m.el.offsetWidth<width-4+(p===goal?0:60))));
     const excluded=width>760?(x<width*.46||x>width-25||y<120||y>height-130):(y<height*.50||x<22||x>width-25||y>height-110);
-    m.el.classList.toggle('arrived',(q=>q>-.25&&q<(m.c.until||.25))((reduced?Math.round(p):p)-m.i));
     m.el.classList.toggle('hidden',excluded||Math.abs(m.i-p)>2.2);m.el.inert=excluded||Math.abs(m.i-p)>2.2;
   });
   const g=interpolateStops(clamp(p,0,LAST),stops);
@@ -305,8 +320,8 @@ function frame(){
   placeVehicle($('#paraglider'),paths[3],airF);$('#paraglider').style.opacity=String(clamp((g-2.99)*20));
   $('#paraglider .canopy').style.transform=`scale(${lerp(.25,1,ease(clamp((g-3)/.16)))},${lerp(.5,1,ease(clamp((g-3)/.1)))})`;
   [seaF,walkF,roadF,airF].forEach((f,i)=>paths[i].traveled.style.strokeDashoffset=paths[i].length*(1-f));
-  $('#route-progress').style.width=p/LAST*100+'%';
-  const settled=Object.keys(target).every(k=>Math.abs(camera[k]-target[k])<.04);
+  $('#route-progress').style.width=raw/LAST*100+'%';
+  const settled=p===goal&&Object.keys(target).every(k=>Math.abs(camera[k]-target[k])<.04);
   // Dropping will-change at rest lets the browser redraw the map at full sharpness.
   world.style.willChange=settled?'auto':'transform';dirty=false;if(!settled)requestTick();
 }
@@ -319,9 +334,9 @@ const art=$('#atlas-art');const ready=()=>{$('.loading').classList.add('hidden')
 if(art.complete)ready();else{art.addEventListener('load',ready,{once:true});art.addEventListener('error',ready,{once:true});}
 setTimeout(ready,6000);
 const openIndex=chapters.findIndex(c=>c.id===(params.get('open')||pathWork));
-if(openIndex>=0)setTimeout(()=>{window.scrollTo({top:maxScroll()*openIndex/LAST,behavior:'instant'});current=openIndex;updateCopy(openIndex,false);const c=chapters[openIndex];if(c.type==='work'||c.type==='contact')setTimeout(()=>openJournal(openIndex,null),250);},80);
+if(openIndex>=0)setTimeout(()=>{window.scrollTo({top:maxScroll()*openIndex/LAST,behavior:'instant'});sail=null;current=openIndex;updateCopy(openIndex,false);const c=chapters[openIndex];if(c.type==='work'||c.type==='contact')setTimeout(()=>openJournal(openIndex,null),250);},80);
 const hashIndex=openIndex>=0?-1:chapters.findIndex(c=>'#'+c.id===location.hash);
-if(hashIndex>0)setTimeout(()=>window.scrollTo({top:maxScroll()*hashIndex/LAST,behavior:'instant'}),60);
+if(hashIndex>0)setTimeout(()=>{window.scrollTo({top:maxScroll()*hashIndex/LAST,behavior:'instant'});sail=null;requestTick();},60);
 
 // Keep an open language switch usable within the modal without losing its scroll position.
 window.atlas={jump,setLanguage,get state(){return{lang,chapter:current,phase,reduced,drawer:drawerChapter};}};
